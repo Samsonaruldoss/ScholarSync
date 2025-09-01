@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test: {{ topic }}</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #1b1b1b;
+      color: #f0f0f0;
+      padding: 30px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #ff9800;
+      margin-bottom: 25px;
+    }
+
+    .question {
+      background: #2c2c2c;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border-left: 5px solid #4caf50;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    .question h4 {
+      color: #ff9800;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    input[type="radio"] {
+      margin-right: 10px;
+    }
+
+    button {
+      background-color: #ff5722;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>📝 Test on {{ topic }}</h2>
+
+<form method="POST" action="{% url 'submit_quiz' %}">
+  {% csrf_token %}
+  {% for q in questions %}
+    <div class="question">
+      <h4>Q{{ forloop.counter }}. {{ q.question }}</h4>
+      {% for option in q.options %}
+        <label>
+          <input type="radio" name="q{{ forloop.parentloop.counter0 }}" value="{{ option|slice:":2" }}">
+          {{ option }}
+        </label>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  <button type="submit">Submit Test</button>
+</form>
+
+</body>
+</html>

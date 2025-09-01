@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Study Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #1b1b1b;
+      color: #f0f0f0;
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff9800;
+      margin-bottom: 30px;
+    }
+
+    .box {
+      background: #2c2c2c;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 10px;
+      border-left: 5px solid #4caf50;
+      max-width: 400px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    button {
+      background-color: #ff5722;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    p {
+      font-style: italic;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+<h1>📘 Your Study Dashboard</h1>
+
+{% if dashboard %}
+  {% for item in dashboard %}
+    <div class="box">
+      <form method="GET" action="{% url 'planshow' %}">
+        <input type="hidden" name="category" value="{{ item }}">
+        <button type="submit">{{ item }}</button>
+      </form>
+      <form method="POST" action="{% url 'remove_from_dashboard' %}">
+        {% csrf_token %}
+        <input type="hidden" name="category" value="{{ item }}">
+        <button type="submit">Remove</button>
+      </form>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No items added yet.</p>
+{% endif %}
+<form action="{% url 'flash_prompt' %}">
+  <button>back to home</button>
+</form>
+</body>
+</html>
